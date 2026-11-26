@@ -20,7 +20,7 @@ st.set_page_config(
 if "produtos" not in st.session_state:
     st.session_state.produtos = []
 
-# ESTILO VISUAL
+# parte visual aqi
 st.markdown("""
 <style>
     .main {
@@ -61,7 +61,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# MENU LATERAL
+# parte do menu
 st.sidebar.title("🛒 SISVENDA")
 st.sidebar.caption("Sistema de gerenciamento")
 
@@ -79,7 +79,7 @@ opcao = st.sidebar.radio(
     ]
 )
 
-# PAINEL INICIAL
+# painel do inicio
 if opcao == "Início":
 
     st.markdown(
@@ -138,7 +138,7 @@ if opcao == "Início":
     st.info("Selecione uma opção no menu lateral para começar.")
 
 
-# CADASTRAR PRODUTO
+# parte do cadastro
 elif opcao == "Cadastrar produto":
 
     st.title("📦 Cadastro de produtos")
@@ -184,7 +184,7 @@ elif opcao == "Cadastrar produto":
                 st.error("Informe a descrição do produto.")
 
 
-# LISTAR PRODUTOS
+# listagem
 elif opcao == "Listar produtos":
 
     st.title("📋 Produtos cadastrados")
@@ -216,7 +216,7 @@ elif opcao == "Listar produtos":
         st.info("Ainda não existem produtos cadastrados.")
 
 
-# ALTERAR PRODUTO
+# alteração de produto
 elif opcao == "Alterar produto":
 
     st.title("✏️ Alterar produto")
@@ -289,7 +289,7 @@ elif opcao == "Alterar produto":
         st.info("Cadastre um produto antes de realizar alterações.")
 
 
-# REALIZAR VENDA
+# parte da venda
 elif opcao == "Realizar venda":
 
     st.title("🛒 Realizar venda")
@@ -421,7 +421,7 @@ elif opcao == "Realizar venda":
             st.info("Seu carrinho está vazio.")
 
 
-# RELATÓRIO DE VENDAS
+# relatório
 elif opcao == "Relatório de vendas":
 
     st.title("📊 Relatório de vendas")
