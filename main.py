@@ -20,7 +20,7 @@ st.set_page_config(
 if "produtos" not in st.session_state:
     st.session_state.produtos = []
 
-# parte visual aqi
+# parte visual aqui
 st.markdown("""
 <style>
     .main {
