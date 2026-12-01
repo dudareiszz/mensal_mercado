@@ -5,15 +5,21 @@ from pagamento import Pagamento
 
 class Venda:
     _total_vendas = 0                                
-
+    
     def __init__(self, pagamento: Pagamento, data_venda: datetime = datetime.now()):
-        self._valor_total = 0.0
-        self._data_venda = data_venda
-        self._itens: list[Item_Venda] = []
-        self._pagamento = pagamento
-        Venda._total_vendas += 1                     
+       Venda._total_vendas +=1
+       
+       self._id: int  = Venda._total_vendas
+       self._valor_total = 0.0
+       self._data_venda = data_venda
+       self._itens: list[Item_Venda] = []
+       self._pagamento = pagamento
+                      
 
-
+    @property
+    def id(self) -> int:
+        return self._id
+   
     @property
     def itens(self):
         return self._itens
@@ -56,8 +62,27 @@ class Venda:
         print(f"Total dos itens: R$ {total:.2f}")
         print(f"Valor final: R$ {valor_final:.2f}")
         return valor_final
+    
+    def gerar_comprovante(self) -> str:
+            total = self.calcular_venda_total()
+            valor_final = self._pagamento.calcular_valor_final
+            data_fmt = self._data_venda.strftime("%d/%m/%Y %H:%M:%S")
+            
+            print(" ======= COMPROVANTE DE VENDA =======")
+            print(f"ID: {self._id}")
+            print(f"DATA: {self._data_fmt}")
+       
+    for item in self.itens:
+                 nome = getattr(item.produto, "nome", str(item.produto))
+                 print(f"- {nome} {item.quantidade}x): R$ {item.valor:.2f}")
+                 print(f"Pagamento: {type(self.pagamento).__name__}")
+                 print("Subtotal: R$ {total:.2f}")
+                 print("Valor Final: R$ {valor_final:.2f}")
+                 print("==============================")
+      
 
     @staticmethod                                   
     def get_total_vendas():                          
         return Venda._total_vendas
 
+   
