@@ -1,4 +1,3 @@
-
 from produto import Produto
 from venda import Venda
 from pagamento import (
@@ -11,7 +10,8 @@ from pagamento import (
 produtos = []
 vendas = []
 
-# listar os numeros
+
+# Ler números
 def ler_numero(mensagem, tipo=float):
     while True:
         try:
@@ -20,7 +20,7 @@ def ler_numero(mensagem, tipo=float):
             print("Digite um valor válido!")
 
 
-# cadastro do produto aq
+# Cadastrar produto
 def cadastrar_produto():
     print("\nCADASTRO DE PRODUTO")
 
@@ -48,7 +48,7 @@ def cadastrar_produto():
     print("\nProduto cadastrado com sucesso!")
 
 
-# alterar o produto aq
+# Alterar produto
 def alterar_produto():
     print("\nALTERAR PRODUTO")
 
@@ -80,7 +80,6 @@ def alterar_produto():
         if nova_descricao:
             produto.descricao = nova_descricao
             print("Descrição alterada!")
-
         else:
             print("Descrição inválida!")
 
@@ -95,13 +94,17 @@ def alterar_produto():
 
     elif opcao == "3":
         quantidade = ler_numero("Quantidade para adicionar: ", int)
-        produto.incrementar_estoque(quantidade)
-        print("Estoque atualizado!")
+
+        if quantidade > 0:
+            produto.incrementar_estoque(quantidade)
+            print("Estoque atualizado!")
+        else:
+            print("Quantidade inválida!")
 
     elif opcao == "4":
         quantidade = ler_numero("Quantidade para retirar: ", int)
 
-        if produto.decrementar_estoque(quantidade):
+        if quantidade > 0 and produto.decrementar_estoque(quantidade):
             print("Estoque atualizado!")
         else:
             print("Quantidade inválida ou estoque insuficiente!")
@@ -110,7 +113,7 @@ def alterar_produto():
         print("Opção inválida!")
 
 
-# produto aq
+# Listar produtos
 def listar_produtos():
     print("\nLISTA DE PRODUTOS")
 
@@ -125,8 +128,9 @@ def listar_produtos():
         print(f"Estoque: {produto.estoque}")
 
 
+# Realizar venda
 def realizar_venda():
-    print("\n REALIZAR VENDA")
+    print("\nREALIZAR VENDA")
 
     if not produtos:
         print("Não existem produtos cadastrados.")
@@ -159,7 +163,7 @@ def realizar_venda():
         listar_produtos()
 
         numero = ler_numero(
-            "\nDigite o número do produto (0 para finalizar a venda): ", int
+            "\nDigite o número do produto (0 para finalizar): ", int
         )
 
         if numero == 0:
@@ -190,15 +194,24 @@ def realizar_venda():
             f"{item.quantidade} unidade(s) - "
             f"R$ {item.valor:.2f}"
         )
-  # parte do comprovante
-    valor_final = venda.finalizar_venda()
-    print(venda.gerar_comprovante())
 
+    # Finalizar venda
+    print("\nFINALIZANDO VENDA...")
+
+    valor_final = venda.finalizar_venda()
+
+    # Gerar comprovante
+    print("\n")
+    comprovante = venda.gerar_comprovante()
+    print(comprovante)
+
+    # Guardar venda no histórico
     vendas.append(venda)
 
     print("\nVenda realizada com sucesso!")
 
 
+# Relatório de vendas
 def relatorio_vendas():
     print("\nRELATÓRIO DE VENDAS")
 
@@ -208,8 +221,8 @@ def relatorio_vendas():
 
     faturamento = 0
 
-    for i, venda in enumerate(vendas):
-        print(f"\nVenda {i + 1}")
+    for venda in vendas:
+        print(f"\nVenda ID: {venda.id}")
 
         for item in venda.itens:
             print(
@@ -231,8 +244,9 @@ def relatorio_vendas():
     print(f"Quantidade de vendas: {len(vendas)}")
     print(f"Faturamento total: R$ {faturamento:.2f}")
     print("==============================")
-    
-#parte da estrutura if
+
+
+# Menu principal
 def menu():
     while True:
         print("\n==============================")
@@ -269,4 +283,6 @@ def menu():
         else:
             print("\nOpção inválida!")
 
+
 menu()
+
