@@ -1,3 +1,4 @@
+
 from datetime import datetime
 from item_venda import Item_Venda
 from produto import Produto
@@ -24,6 +25,14 @@ class Venda:
     def itens(self):
         return self._itens
 
+    @property
+    def pagamento(self):
+        return self._pagamento
+
+    @pagamento.setter
+    def pagamento(self, pagamento: Pagamento):
+        self._pagamento = pagamento
+
     def adicionar_item(self, produto: Produto, quantidade: int):
         if produto.decrementar_estoque(quantidade):
             novo_item = Item_Venda(produto, quantidade)
@@ -46,44 +55,34 @@ class Venda:
     def calcular_valor_total(self):
         return self._valor_total
 
-    @property
-    def pagamento(self):
-        return self._pagamento
-
-    @pagamento.setter
-    def pagamento(self, pagamento: Pagamento):
-        self._pagamento = pagamento
-
     def finalizar_venda(self):
         total = self.calcular_valor_total()
         valor_final = self._pagamento.calcular_valor_final(total)
 
-        print(f"Forma de pagamento: {type(self._pagamento).__name__}")
-        print(f"Total dos itens: R$ {total:.2f}")
-        print(f"Valor final: R$ {valor_final:.2f}")
-
         return valor_final
 
-    def gerar_comprovante(self) -> str:
+    def gerar_comprovante(self):
         total = self.calcular_valor_total()
         valor_final = self._pagamento.calcular_valor_final(total)
         data_fmt = self._data_venda.strftime("%d/%m/%Y %H:%M:%S")
 
         comprovante = []
         comprovante.append("========== COMPROVANTE DE VENDA ==========")
-        comprovante.append(f"ID: {self._id}")
+        comprovante.append(f"ID DA VENDA: {self._id}")
         comprovante.append(f"DATA: {data_fmt}")
         comprovante.append("------------------------------------------")
         comprovante.append("ITENS:")
 
-        for item in self.itens:
-            nome = getattr(item.produto, "nome", str(item.produto))
+        for item in self._itens:
+            nome = item.produto.descricao
             comprovante.append(
                 f"{nome} - {item.quantidade}x: R$ {item.valor:.2f}"
             )
 
         comprovante.append("------------------------------------------")
-        comprovante.append(f"Forma de pagamento: {type(self._pagamento).__name__}")
+        comprovante.append(
+            f"Forma de pagamento: {type(self._pagamento).__name__}"
+        )
         comprovante.append(f"Subtotal: R$ {total:.2f}")
         comprovante.append(f"Valor final: R$ {valor_final:.2f}")
         comprovante.append("==========================================")
@@ -93,3 +92,4 @@ class Venda:
     @staticmethod
     def get_total_vendas():
         return Venda._total_vendas
+
