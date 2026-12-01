@@ -1,3 +1,4 @@
+
 from produto import Produto
 from venda import Venda
 from pagamento import (
@@ -123,7 +124,7 @@ def listar_produtos():
         print(f"Preço: R$ {produto.preco_unitario:.2f}")
         print(f"Estoque: {produto.estoque}")
 
-#venda aq
+
 def realizar_venda():
     print("\n REALIZAR VENDA")
 
@@ -189,14 +190,15 @@ def realizar_venda():
             f"{item.quantidade} unidade(s) - "
             f"R$ {item.valor:.2f}"
         )
-
+  # parte do comprovante
     valor_final = venda.finalizar_venda()
+    print(venda.gerar_comprovante())
 
     vendas.append(venda)
 
     print("\nVenda realizada com sucesso!")
 
-#parte do relatório aq
+
 def relatorio_vendas():
     print("\nRELATÓRIO DE VENDAS")
 
