@@ -17,3 +17,7 @@ class PagamentoDinheiro(Pagamento):
 class PagamentoCartao(Pagamento):
     def calcular_valor_final(self, valor: float) -> float:
         return valor * 1.05  
+
+class PagamentoNupay(Pagamento):
+    def calcular_valor_final(self, valor: float) -> float:
+         return valor * 0.95   
