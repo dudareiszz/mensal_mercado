@@ -1,10 +1,12 @@
+
 from produto import Produto
 from venda import Venda
 from pagamento import (
     PagamentoPix,
     PagamentoDebito,
     PagamentoDinheiro,
-    PagamentoCartao
+    PagamentoCartao,
+    PagamentoNupay,
 )
 
 produtos = []
@@ -141,6 +143,7 @@ def realizar_venda():
     print("2 - Pix (5% de desconto)")
     print("3 - Dinheiro (3% de desconto)")
     print("4 - Cartão (5% de acréscimo)")
+    print("5 - Nupay (5% de desconto)")
 
     opcao = input("Escolha o pagamento: ")
 
@@ -148,7 +151,8 @@ def realizar_venda():
         "1": PagamentoDebito,
         "2": PagamentoPix,
         "3": PagamentoDinheiro,
-        "4": PagamentoCartao
+        "4": PagamentoCartao,
+        "5": PagamentoNupay,
     }
 
     if opcao not in formas_pagamento:
@@ -285,4 +289,6 @@ def menu():
 
 
 menu()
+
+
 
