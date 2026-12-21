@@ -1,50 +1,47 @@
 class Produto:
-    
-   def __init__(self, descricao: str, preco_unitario: float, codigo: int, estoque: int = 0):
+    def __init__(self, descricao: str, preco_unitario: float, codigo: int, estoque: int = 0):
         self._descricao = descricao
         self._preco_unitario = preco_unitario
         self._estoque = estoque
         self._codigo = codigo
-    
-   
-   @property
-   def descricao(self):
+
+    @property
+    def descricao(self):
         return self._descricao
 
-   @descricao.setter
-   def descricao(self, descricao):
+    @descricao.setter
+    def descricao(self, descricao):
         if descricao:
             self._descricao = descricao
 
-   @property
-   def preco_unitario(self):
+    @property
+    def preco_unitario(self):
         return self._preco_unitario
 
-   @preco_unitario.setter
-   def preco_unitario(self, preco_unitario):
+    @preco_unitario.setter
+    def preco_unitario(self, preco_unitario):
         if preco_unitario > 0:
             self._preco_unitario = preco_unitario
 
-   @property
-   def estoque(self):
+    @property
+    def estoque(self):
         return self._estoque
-    
-   @property
-   def codigo(self):
-    return self._codigo
 
-   @codigo.setter
-   def codigo(self, codigo):
-    if codigo > 0:
-        self._codigo = codigo
+    @property
+    def codigo(self):
+        return self._codigo
 
-   def incrementar_estoque(self, quantidade: int):
+    @codigo.setter
+    def codigo(self, codigo):
+        if codigo > 0:
+            self._codigo = codigo
+
+    def incrementar_estoque(self, quantidade: int):
         if quantidade > 0:
             self._estoque += quantidade
-    
-   def decrementar_estoque(self, quantidade: int):
+
+    def decrementar_estoque(self, quantidade: int):
         if quantidade > 0 and quantidade <= self._estoque:
             self._estoque -= quantidade
             return True
-        else:
-            return False
+        return False
